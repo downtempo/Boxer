@@ -30,7 +30,7 @@ differ: see [Other branches](#other-branches).
 | MobyGames and ReplacementDocs searches | HTTP | The gamebox name | From the Help menu | User action | No policy | Not recorded |
 | `boxerapp.com` home and donation pages | HTTP | A plain page request | From Donate to Boxer in the Boxer menu, Boxer Website in the Help menu, and the About window | User action | No policy | Not recorded |
 | The user's mail app | Mail | A draft to the support address in `Info.plist`, with a subject that includes the app version and build number. Nothing is sent until the user sends it | From Send Feedback in the Boxer menu | User action | No policy | Not recorded |
-| MIDI devices and apps (CoreMIDI) | MIDI | At launch, an MT-32 identity request to each MIDI destination that has a matching input (`Boxer/BXMIDIDeviceMonitor.m`, started from `BXBaseAppController.m`). During play, the game's music, when an external MIDI device is in use. Destinations can include other apps' virtual ports and network or Bluetooth MIDI sessions | Probe: automatically at every launch, in Boxer and Boxer Standalone. Music: during play | Yes | No policy | Not recorded |
+| MIDI devices and apps (CoreMIDI) | MIDI | At launch, and whenever a MIDI destination appears while Boxer runs, an MT-32 identity request to each MIDI destination that has a matching input (`Boxer/BXMIDIDeviceMonitor.m`, started from `BXBaseAppController.m`). During play, the game's music, when an external MIDI device is in use. Destinations can include other apps' virtual ports and network or Bluetooth MIDI sessions | Probe: automatically at every launch and whenever a MIDI destination appears, in Boxer and Boxer Standalone. Music: during play | Yes | No policy | Not recorded |
 | A printer the user picks | Print | A DOS program's printed output, through the macOS print dialog (`Boxer/BXSession+BXPrinting.m`) | After a DOS print job, when the user confirms in the print dialog | User action | No policy | Not recorded |
 | Network peers through DOSBox IPX, modem, null-modem or NE2000 emulation | UDP and TCP, or raw Ethernet frames for NE2000 | Whatever the DOS guest sends over the emulated network or serial link | See below | No. NE2000 is enabled but opens no interface | No policy | Not recorded |
 
@@ -83,9 +83,9 @@ the user turns on Remote Apple Events.
 The 2026-11-15 audit searched the app's own Objective-C and Swift sources and the
 `Vendor/` submodules at their recorded commits for URL loading, sockets, Bonjour,
 web views, CoreMIDI, printing, crash reporters and analytics. It excluded
-`Frameworks/` and the DOSBox core, which is covered above. It found nothing beyond the rows above, apart from the
-Standalone About window's web view, which shows a bundled credits page and sends
-link clicks to the browser.
+`Frameworks/` and the DOSBox core, which is covered above. It found nothing
+beyond the rows above, apart from the Standalone About window's web view, which
+shows a bundled credits page and sends link clicks to the browser.
 
 ## Privacy Rule Documents
 
@@ -121,5 +121,6 @@ it is made.
   when the page opens. Whether to change that is the owner's choice.
 - Review the emulator's IPX, modem, serial and NE2000 networking, including the
   `HOST` and `JOIN` commands, before any public release.
-- The MT-32 probe goes to MIDI destinations at every launch, with no setting to turn
-  it off. Whether to change that is the owner's choice.
+- The MT-32 probe goes to MIDI destinations at every launch and whenever one
+  appears, with no setting to turn it off. Whether to change that is the owner's
+  choice.
