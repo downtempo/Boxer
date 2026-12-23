@@ -169,19 +169,17 @@ One trailer per commit. Place after any human `Co-authored-by:` trailers. Use th
 
 A `commit-msg` hook in `tools/git-hooks/` enforces this. Install once with `tools/setup-git-hooks.sh`. The hook rejects commits with forbidden patterns and explains how to fix. A companion `pre-commit` hook installed alongside refuses commits to protected branches (`maddsV2`, `master`, `main`), rejects unresolved merge conflict markers, and flags obvious personal-path or secret leaks in staged content.
 
-**PR description footer (single line, italicized, before any test plan section):**
+**PR description footer**
+
+For an AI-drafted PR, end the description with one italicized line.
+Use the GitHub handle of the person who planned and edited the change.
+Replace the placeholders with the actual agent and model for each tool used.
 
 ```markdown
-*Drafted with AI assistance (<agent>, <model>). Reviewed by @<your-github-handle>.*
+*Planned and edited by @downtempo, drafted with AI assistance (<agent>, <model>).*
 ```
 
-If multiple tools contributed:
-
-```markdown
-*Drafted with AI assistance (<agent/model list>). Reviewed by @<your-github-handle>.*
-```
-
-No emoji, no vendor logo, no link to a marketing page. The footer goes once at the bottom. Do not duplicate it in commit messages.
+Keep commit trailers separate. Omit emoji, vendor logos and marketing links.
 
 **Upstream export workflow:** do not rewrite commit history or remove attribution trailers unless the developer explicitly requests it.
 
