@@ -6,6 +6,10 @@ Guidance for AI coding assistants (Claude Code, OpenAI Codex, Cursor, etc.) work
 
 ## Read first
 
+For owner-directed sessions, follow **Private project tracking** in the owner's
+personal guidance at intake, on status changes and before handoff.
+Keep shared tooling and product work tied to their respective target branches.
+
 The modernization plan lives in `docs/modernization-plan.md`.
 
 If that file is missing in this checkout, stop and ask the developer for the active plan item before editing. The plan is the source of truth for assigned work. Each work item is tagged:
